@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenAI Realtime avatar · MeshLite starter</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>OpenAI Realtime avatar</h1>
+    <p class="lead">A MeshLite talking face for your OpenAI Realtime voice. The voice is connected in the
+      <a href="https://console.meshlite.io/console" target="_blank" rel="noopener">MeshLite Console</a>.</p>
+
+    <div id="avatar"></div>
+
+    <div class="controls">
+      <button id="talk" disabled>Talk to the avatar</button>
+      <button id="mic-off" class="secondary" disabled>Stop listening</button>
+    </div>
+    <p id="status" role="status">Loading…</p>
+
+    <details open>
+      <summary>Events</summary>
+      <ol id="log"></ol>
+    </details>
+  </main>
+
+  <!-- Pin an exact SDK version. GET https://console.meshlite.io/api/v1/sdk/stable returns the current one. -->
+  <script src="https://console.meshlite.io/sdk/1.11.77/meshlite.js" crossorigin="anonymous"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

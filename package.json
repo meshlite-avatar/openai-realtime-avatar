@@ -1,0 +1,15 @@
+{
+  "name": "meshlite-openai-realtime-avatar",
+  "version": "1.0.0",
+  "description": "Add a talking avatar to an OpenAI Realtime voice agent in the browser, with MeshLite.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/app.js",
+    "test": "node --test test/server.test.mjs"
+  },
+  "keywords": ["openai-realtime", "openai-realtime-api", "gpt-realtime", "ai-avatar", "talking-avatar", "lip-sync", "voice-agent", "meshlite"]
+}
