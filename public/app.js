@@ -46,7 +46,9 @@ async function start() {
     captions: "overlay",
   });
 
-  avatar.on("ready", () => { talkButton.disabled = false; show("Ready. Click “Talk to the avatar” and allow the microphone."); logEvent("ready"); });
+  // If the face has not loaded after 30 s, say what to check instead of showing "Loading" forever.
+  const loadTimer = setTimeout(() => show("The avatar did not load. Set MESHLITE_AVATAR in .env to an avatar identifier from Projects > For developers > Identifiers, then restart the server."), 30000);
+  avatar.on("ready", () => { clearTimeout(loadTimer); talkButton.disabled = false; show("Ready. Click “Talk to the avatar” and allow the microphone."); logEvent("ready"); });
   avatar.on("status", (text) => text && show(text));
   avatar.on("error", (message, detail) => { show(`${detail.code}: ${message}`); logEvent("error", detail.code); console.error("MeshLite", detail.code, message); });
   for (const name of ["session-start", "user-turn", "response-start", "response-complete", "idle-pause", "session-resume", "session-end"]) {

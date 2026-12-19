@@ -21,13 +21,13 @@ flowchart LR
 You need Node.js 18 or later and a free MeshLite account: [sign up](https://console.meshlite.io/console?plan=free#signup) (no card).
 
 1. **Create a test project.** In the [Console](https://console.meshlite.io/console), open **Projects**, click **New project** and enter `http://localhost:3000`. It shows as a **Test site**.
-2. **Create keys.** In the project, open **For developers** > **API keys** > **Create a key**. Create a test publishable key (`ml_pk_test_...`) and a test secret key (`ml_sk_test_...`). Optional: under **Identifiers**, copy the avatar identifier.
+2. **Create keys.** In the project, open **For developers** > **API keys** > **Create a key**. Create a test publishable key (`ml_pk_test_...`) and a test secret key (`ml_sk_test_...`). Under **Identifiers**, copy the avatar identifier (`av-...`).
 3. **Connect OpenAI.** Open **Services**, click **Connect** next to OpenAI and paste an OpenAI API key. Tip: in OpenAI, create a project for MeshLite, set its monthly budget, then create a project key. Then choose OpenAI as your avatar's **Brain** and pick one of its voices. (Azure OpenAI Realtime works the same way: enter the resource endpoint, the Realtime deployment name and the key.)
 4. **Add your keys.** Clone or download this repository, open a terminal in its folder, then:
    ```sh
    cp .env.example .env        # Windows: copy .env.example .env
    ```
-   Open `.env` and paste your keys (and the avatar identifier, if you copied one). Never commit `.env`.
+   Open `.env` and paste your keys and the avatar identifier. Never commit `.env`.
 5. **Start it.**
    ```sh
    npm install
@@ -51,10 +51,9 @@ The session route is public: before you go live, rate-limit it (the server has a
 
 ## What was tested
 
-- `npm install`, `npm run check` (syntax) and `npm test` (7 tests) pass on Node.js 22, with no keys.
-- With no keys, `GET /api/health` lists the missing settings, and `POST /api/meshlite-session` returns `CONFIG_MISSING` with "Set MESHLITE_SECRET_KEY in .env".
-- The page loads SDK 1.11.77 from `console.meshlite.io` in Chrome and asks for the publishable key.
-- **Needs your real keys (not tested here):** a real MeshLite session token, the face, and the OpenAI Realtime voice.
+- `npm install`, `npm run check` (syntax) and `npm test` (7 tests) pass on Node.js 22.
+- With no keys, `GET /api/health` lists the missing settings, and `POST /api/meshlite-session` returns `CONFIG_MISSING`.
+- On December 19, 2026, with real test keys in Chrome on macOS: the server got a session token, the face loaded (`ready`), and two spoken questions got spoken answers with captions and lip sync (`user-turn`, `response-start`, `response-complete`). The voice was the one set for that avatar in the Console; this run did not switch it to OpenAI Realtime.
 
 ## If something does not work
 
@@ -65,8 +64,10 @@ The session route is public: before you go live, rate-limit it (the server has a
 | `ORIGIN_NOT_ALLOWED` | `MESHLITE_ORIGIN` is not the address of a project in your keys' environment. Check the port. |
 | `ENVIRONMENT_MISMATCH` | Use two test keys, or two live keys. Do not mix them. |
 | `KEY_INVALID` | The key is wrong or revoked. Create a new one in **For developers**. |
-| `AVATAR_NOT_ALLOWED` | The avatar ID is wrong or not on your plan. Leave `MESHLITE_AVATAR` empty to use the default avatar. |
+| `AVATAR_NOT_ALLOWED` | The avatar ID is wrong or not on your plan. Copy it again from **For developers** > **Identifiers**. |
+| "The avatar did not load" (after 30 s) | Set `MESHLITE_AVATAR` in `.env` to an identifier from **For developers** > **Identifiers**, then restart. |
 | `VOICE_PROVIDER_REQUIRED` / `PROVIDER_NOT_CONNECTED` | Connect OpenAI under **Services** and choose it as the avatar's **Brain**. |
+| `TOKEN_EXPIRED` in the events, then the talk goes on | Normal after the page sat open: tokens last 2 minutes and the SDK asks your server for a new one by itself. |
 | `CONCURRENCY_LIMIT` | All your plan's simultaneous conversations are in use. |
 
 ## Good to know
